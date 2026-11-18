@@ -11,5 +11,17 @@ figure;
 pzmap(G);
 grid on;
 
-p = pole(G)
-z = zero(G)
+p = pole(G);
+z = zero(G);
+[wn, zeta,p] = damp(G);
+
+% Create one combined table
+Location = [p; z];
+Type = [repmat("Pole", length(p), 1);
+    repmat("Zero", length(z), 1)];
+
+NaturalFrequency = [wn; abs(z)];
+DampingRatio = [zeta; NaN(length(z), 1)];
+
+Results = table(Type, Location, NaturalFrequency, DampingRatio);
+disp(Results);
