@@ -25,3 +25,17 @@ DampingRatio = [zeta; NaN(length(z), 1)];
 
 Results = table(Type, Location, NaturalFrequency, DampingRatio);
 disp(Results);
+
+%Q1.3
+s = tf('s');
+G = -FWT(1,1);       % Blade pitch to generator speed, with assignment sign
+K = 6 + 0.7/s;
+L = G*K;
+
+simWind(FWT, K, 'step');
+figure;
+bode(L);
+grid on;
+
+m = allmargin(L);
+wc = sort(m.PMFrequency)
