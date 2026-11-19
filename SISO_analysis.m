@@ -39,3 +39,15 @@ grid on;
 
 m = allmargin(L);
 wc = sort(m.PMFrequency)
+
+
+% Q1.4
+Gd = -FWT(1,3);  % Wind disturbance -> Generator speed, without control
+
+S = feedback(1, G*K);
+Gd_CL = minreal(S*Gd);  % Wind disturbance -> Generator speed, with control
+
+figure;
+bode(Gd, Gd_CL);
+grid on;
+legend('Without control','With control');
