@@ -46,6 +46,8 @@ Gd = -FWT(1,3);  % Wind disturbance -> Generator speed, without control
 
 S = feedback(1, G*K);
 Gd_CL = minreal(S*Gd);  % Wind disturbance -> Generator speed, with control
+Ms = norm(S,inf);
+fprintf('Peak sensitivity Ms = %.3f\n', Ms);
 
 figure;
 bode(Gd, Gd_CL);
