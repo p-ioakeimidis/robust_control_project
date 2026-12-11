@@ -4,8 +4,6 @@
 
 We designed three controllers for a **1.8 MW floating wind turbine** and tested them in MATLAB. The goal was to restore rated generator speed after a sudden increase in wind speed while limiting tower motion and actuator effort.
 
-As part of a three-person team, I analysed the linearised turbine model, tuned the pitch-only PI baseline, designed both multivariable controllers and checked stability and disturbance rejection in the time and frequency domains.
-
 [Results](#results) · [Controller design](#controller-design) · [Stability checks](#stability-checks) · [Run the analysis](#run-the-analysis)
 
 ## Results
